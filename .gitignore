@@ -1,9 +1,18 @@
-# Carpeta de compilación de Gradle
+# Carpeta de compilación y caché de Gradle
+.gradle/
 build/
 
 # Archivos de configuración de IntelliJ
 .idea/
 *.iml
+*.iws
+*.ipr
+out/
 
 # Tu archivo de contraseñas reales (¡El más importante!)
 **/application.properties
+.env
+
+# Archivos basura del sistema operativo
+.DS_Store
+Thumbs.db

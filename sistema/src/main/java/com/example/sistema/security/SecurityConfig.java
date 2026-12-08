@@ -26,8 +26,8 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable()) // Desactivamos CSRF para APIs stateless con JWT
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Sin sesiones en servidor
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll() // Rutas públicas (ej: /api/auth/login)
-                        .anyRequest().authenticated() // Todas las demás rutas requieren autenticación
+                        .requestMatchers("/api/auth/**").permitAll()  // Rutas de autenticación (login/registro) sin token
+                        .anyRequest().authenticated() //  Resto de endpoints protegidos con JWT
                 )
                 // Insertamos nuestro filtro personalizado ANTES del filtro de autenticación por defecto de Spring
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
